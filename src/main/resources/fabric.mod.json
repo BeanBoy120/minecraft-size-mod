@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "sizeshift",
+  "version": "${version}",
+  "name": "SizeShift",
+  "description": "Shrink down to ant size or grow into a giant. Built on Pehkui.",
+  "authors": ["You and your friends"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.sizeshift.SizeShift"],
+    "client": ["com.sizeshift.SizeShiftClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "pehkui": "*"
+  }
+}

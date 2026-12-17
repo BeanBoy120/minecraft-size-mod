@@ -1,0 +1,6 @@
+{
+  "key.sizeshift.grow": "Grow",
+  "key.sizeshift.shrink": "Shrink",
+  "key.sizeshift.reset": "Reset size",
+  "category.sizeshift": "SizeShift"
+}
