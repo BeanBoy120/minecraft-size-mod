@@ -29,6 +29,9 @@ public class SizeShift implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModEntities.register();
+		ScaledBlocks.init();
+
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 			dispatcher.register(
 				CommandManager.literal("size")
