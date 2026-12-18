@@ -1,5 +1,6 @@
 package com.sizeshift;
 
+import net.minecraft.client.render.model.ModelLoader;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
@@ -145,8 +146,7 @@ public final class MiningClient {
 	}
 
 	private static void drawCrack(MatrixStack ms, VertexConsumerProvider consumers, MiningLogic.Cube c, int stage) {
-		RenderLayer layer = RenderLayer.getCrumbling(Identifier.ofVanilla("textures/block/destroy_stage_" + stage + ".png"));
-		VertexConsumer vc = consumers.getBuffer(layer);
+RenderLayer layer = ModelLoader.BLOCK_DESTRUCTION_RENDER_LAYERS.get(Math.max(0, Math.min(9, stage)));		VertexConsumer vc = consumers.getBuffer(layer);
 		MatrixStack.Entry e = ms.peek();
 		Matrix4f m = e.getPositionMatrix();
 
