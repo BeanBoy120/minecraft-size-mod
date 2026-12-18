@@ -5,6 +5,11 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.util.ActionResult;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -31,6 +36,22 @@ public class SizeShift implements ModInitializer {
 	public void onInitialize() {
 		ModEntities.register();
 		ScaledBlocks.init();
+
+		PayloadTypeRegistry.playC2S().register(MiningPayload.ID, MiningPayload.CODEC);
+		PayloadTypeRegistry.playS2C().register(CrackPayload.ID, CrackPayload.CODEC);
+		ServerPlayNetworking.registerGlobalReceiver(MiningPayload.ID,
+			(payload, context) -> MiningServer.handle(context.player(), payload));
+
+		// On the client: stop vanilla from breaking blocks our mining system handles
+		AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) -> {
+			if (world.isClient && !player.isSpectator() && MiningLogic.overridesBlock(world, player, pos)) {
+				return ActionResult.SUCCESS;
+			}
+			return ActionResult.PASS;
+		});
+		// Scaled blocks are broken by holding the button (real break time), not by one hit
+		AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) ->
+			entity instanceof ScaledBlockEntity ? ActionResult.FAIL : ActionResult.PASS);
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 			dispatcher.register(

@@ -93,21 +93,7 @@ public class ScaledBlockEntity extends Entity {
 
 	@Override
 	public boolean damage(DamageSource source, float amount) {
-		if (this.getWorld().isClient || this.isRemoved()) {
-			return false;
-		}
-		// Only breaks when a player hits it directly (not arrows, explosions, etc.)
-		if (source.getSource() instanceof PlayerEntity player) {
-			BlockState state = this.getBlockState();
-			if (!player.isCreative()) {
-				this.dropStack(new ItemStack(state.getBlock()));
-			}
-			BlockSoundGroup group = state.getSoundGroup();
-			this.getWorld().playSound(null, this.getX(), this.getY(), this.getZ(),
-				group.getBreakSound(), SoundCategory.BLOCKS, 1.0f, group.getPitch() * 0.8f);
-			this.discard();
-			return true;
-		}
+		// Breaking is handled by the mining system (real break time), not by hitting.
 		return false;
 	}
 

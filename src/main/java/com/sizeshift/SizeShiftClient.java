@@ -21,6 +21,7 @@ public class SizeShiftClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		EntityRendererRegistry.register(ModEntities.SCALED_BLOCK, ScaledBlockRenderer::new);
+		MiningClient.init();
 
 		growKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
 			"key.sizeshift.grow", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, "category.sizeshift"));
